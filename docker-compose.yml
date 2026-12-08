@@ -1,0 +1,59 @@
+# Local development & offline LSP demo ONLY.
+# Cloud deployment on Render builds ONLY ./Dockerfile (stateless) and never uses this file.
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    container_name: medifin-app
+    working_dir: /app
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      PORT: "8000"
+    volumes:
+      - .:/app
+      - medifin_vendor:/app/vendor
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: medifin-postgres
+    environment:
+      POSTGRES_DB: "${DB_DATABASE:-medifin}"
+      POSTGRES_USER: "${DB_USERNAME:-medifin}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-medifin_local_secret}"
+    ports:
+      - "${DB_FORWARD_PORT:-5434}:5432"
+    volumes:
+      - medifin_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init-ai-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-medifin} -d ${DB_DATABASE:-medifin}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: medifin-mailpit
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    restart: unless-stopped
+
+volumes:
+  medifin_pgdata:
+  medifin_vendor:

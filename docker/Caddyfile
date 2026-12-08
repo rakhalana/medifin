@@ -1,0 +1,19 @@
+{
+	auto_https off
+	admin off
+	frankenphp
+	order php_server before file_server
+}
+
+http://:{$PORT:8000} {
+	root * /app/public
+	encode zstd br gzip
+
+	header {
+		-Server
+		-X-Powered-By
+	}
+
+	php_server
+	file_server
+}

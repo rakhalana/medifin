@@ -1,0 +1,116 @@
+# Render Blueprint for stateless cloud deployment (zero local Docker dependency).
+# Connect your Git repository in Render and fill `sync: false` secrets with Neon, Brevo, and Groq/Gemini credentials.
+services:
+  - type: web
+    name: medifin
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: medif.in
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        # Generate via: php artisan key:generate --show (must start with base64:)
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: APP_LOCALE
+        value: id
+      - key: APP_FALLBACK_LOCALE
+        value: en
+      # Keep APP_DEMO_MODE=false in public production; create the first admin via `php artisan medifin:create-admin`.
+      # Only set APP_DEMO_MODE=true AND APP_DEMO_IN_PRODUCTION=true for temporary supervised demo reviews.
+      - key: APP_DEMO_MODE
+        value: "false"
+      - key: APP_DEMO_IN_PRODUCTION
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_LIFETIME
+        value: "240"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: RUN_MIGRATIONS_ON_BOOT
+        value: "true"
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: DB_DIRECT_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: AI_DB_URL
+        sync: false
+      - key: FILESYSTEM_DISK
+        value: s3
+      - key: FILESYSTEM_PUBLIC_DISK
+        value: s3
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_DEFAULT_REGION
+        value: us-east-2
+      - key: AWS_BUCKET
+        sync: false
+      - key: AWS_ENDPOINT
+        sync: false
+      - key: AWS_URL
+        sync: false
+      - key: AWS_USE_PATH_STYLE_ENDPOINT
+        value: "true"
+      - key: MAIL_MAILER
+        value: brevo
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: medif.in
+      - key: PAYMENT_DRIVER
+        value: simulated
+      - key: TAX_RATE_PERCENT_DEFAULT
+        value: "11"
+      - key: SESSION_IDLE_MINUTES_DEFAULT
+        value: "30"
+      - key: SESSION_IDLE_WARNING_MINUTES_DEFAULT
+        value: "2"
+      - key: AI_CHATBOT_ENABLED
+        value: "true"
+      - key: AI_LLM_PROVIDER
+        value: groq
+      - key: AI_LLM_FALLBACK_PROVIDER
+        value: gemini
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: GROQ_FALLBACK_MODELS
+        value: ""
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.1-flash-lite,gemini-4-hydrogen
+      - key: AI_HTTP_TIMEOUT_SECONDS
+        value: "12"
+      - key: AI_SQL_TIMEOUT_MS
+        value: "3000"
+      - key: AI_SQL_MAX_ROWS
+        value: "25"
