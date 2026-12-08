@@ -10,8 +10,7 @@
         (function () {
             try {
                 var saved = localStorage.getItem('medifin_theme');
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.dataset.theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.dataset.theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
             } catch (e) {
                 document.documentElement.dataset.theme = 'light';
             }

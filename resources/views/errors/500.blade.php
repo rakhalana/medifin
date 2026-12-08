@@ -81,7 +81,7 @@
     <script @if (\Illuminate\Support\Facades\Vite::cspNonce()) nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" @endif>
         try {
             var s = localStorage.getItem('medifin_theme');
-            if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if (s === 'dark') {
                 document.documentElement.dataset.theme = 'dark';
             }
         } catch (e) {}
