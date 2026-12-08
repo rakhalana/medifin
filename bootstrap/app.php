@@ -13,7 +13,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
@@ -57,3 +57,27 @@ return Application::configure(basePath: dirname(__DIR__))
                 || $request->expectsJson(),
         );
     })->create();
+
+$vercelFlag = $_ENV['VERCEL'] ?? $_SERVER['VERCEL'] ?? getenv('VERCEL');
+if (is_string($vercelFlag) && $vercelFlag !== '') {
+    $vercelStorage = '/tmp/storage';
+    foreach ([
+        $vercelStorage,
+        $vercelStorage.'/app/public',
+        $vercelStorage.'/app/private',
+        $vercelStorage.'/fonts',
+        $vercelStorage.'/framework/cache/data',
+        $vercelStorage.'/framework/sessions',
+        $vercelStorage.'/framework/testing',
+        $vercelStorage.'/framework/views',
+        $vercelStorage.'/logs',
+    ] as $dir) {
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+    }
+
+    $app->useStoragePath($vercelStorage);
+}
+
+return $app;
