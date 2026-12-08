@@ -1,0 +1,187 @@
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/mixins' as *;
+
+.breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+    transition: color var(--duration-fast) var(--ease-standard);
+
+    &:hover {
+        color: var(--color-brand-link);
+    }
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+
+    @include bp.respond-to('lg') {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: var(--space-8);
+    }
+}
+
+.detail-media {
+    background-color: var(--color-media-tray);
+    border: 1px solid var(--color-media-tray-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xs);
+    padding: var(--space-8);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include bp.respond-to('lg') {
+        position: sticky;
+        top: calc(var(--header-height) + var(--space-6));
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+    }
+}
+
+.price-breakdown {
+    @include surface-card;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    &__head {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__main {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-2);
+        font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.85rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        @include tabular-nums;
+    }
+
+    &__rows {
+        border-top: 1px solid var(--color-border-subtle);
+        padding-top: var(--space-3);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        font-size: var(--text-body-sm);
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        color: var(--color-text-secondary);
+        @include tabular-nums;
+
+        &--total {
+            font-weight: 700;
+            color: var(--color-text-primary);
+            padding-top: var(--space-2);
+            border-top: 1px dashed var(--color-border-subtle);
+        }
+    }
+}
+
+.buy-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-subtle);
+
+    &__qty {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__submit {
+        flex: 1 1 200px;
+    }
+}
+
+.spec-list {
+    @include surface-card;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        font-size: var(--text-body-sm);
+    }
+
+    &__row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-2);
+        padding-block: var(--space-3);
+        border-bottom: 1px solid var(--color-border-subtle);
+
+        &:first-child {
+            padding-top: var(--space-1);
+        }
+
+        &:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        dt {
+            color: var(--color-text-muted);
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            text-align: right;
+        }
+    }
+}
+
+.detail-section {
+    margin-top: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}

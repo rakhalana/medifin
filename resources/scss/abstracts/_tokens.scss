@@ -1,0 +1,193 @@
+// =============================================================================
+// Design Tokens - medif.in (Calm Clinical Precision v2 - WCAG 2.2 AA/AAA)
+// =============================================================================
+
+:root,
+[data-theme='light'] {
+    color-scheme: light;
+
+    // Surfaces
+    --color-bg-canvas: #f4f7f6;
+    --color-bg-surface: #ffffff;
+    --color-bg-subtle: #edf2f1;
+    --color-bg-hover: #e5edeb;
+    --color-bg-elevated: #ffffff;
+    --color-media-tray: #eef3f2;
+    --color-media-tray-border: #dde6e4;
+    --color-header-blur: rgba(255, 255, 255, 0.88);
+    --color-backdrop: rgba(11, 20, 19, 0.48);
+
+    // Typography
+    --color-text-primary: #0f1e1d;
+    --color-text-secondary: #3f5451;
+    --color-text-muted: #526764;
+
+    // Brand (Deep Pine Teal)
+    --color-brand-primary: #0f5c54;
+    --color-brand-hover: #0b4640;
+    --color-brand-active: #083833;
+    --color-brand-ink: #ffffff;
+    --color-brand-link: #0f5c54;
+    --color-brand-soft: #e6f2f0;
+    --color-brand-soft-text: #0d5049;
+    --color-logo-tile: #0f5c54;
+    --color-logo-tile-border: #0b4640;
+    --color-logo-tile-ink: #ffffff;
+    --color-logo-tile-accent: #7ce8db;
+
+    // Borders & Focus
+    --color-border-subtle: #dbe3e1;
+    --color-border-strong: #7e928f;
+    --color-focus-ring: #0f5c54;
+
+    // Semantic
+    --color-success: #157347;
+    --color-success-ink: #ffffff;
+    --color-success-soft: #e8f5ee;
+    --color-success-text: #0f5132;
+    --color-warning-soft: #fef3c7;
+    --color-warning-text: #92400e;
+    --color-danger: #b42318;
+    --color-danger-hover: #912018;
+    --color-danger-ink: #ffffff;
+    --color-danger-text: #b42318;
+    --color-danger-soft: #feeceb;
+    --color-danger-soft-text: #912018;
+    --color-info-soft: #eff6ff;
+    --color-info-text: #1d4ed8;
+
+    // Browser chrome (scrollbars & native select arrow)
+    --color-scrollbar-track: #edf2f1;
+    --color-scrollbar-thumb: #b9c8c5;
+    --color-scrollbar-thumb-hover: #8ea39f;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23526764' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    // Layered Shadows
+    --shadow-none: none;
+    --shadow-xs: 0 1px 2px rgba(15, 30, 29, 0.04), 0 1px 1px rgba(15, 30, 29, 0.02);
+    --shadow-sm: 0 6px 16px -4px rgba(15, 30, 29, 0.08), 0 2px 6px -2px rgba(15, 30, 29, 0.04);
+    --shadow-md: 0 16px 36px -6px rgba(15, 30, 29, 0.14), 0 4px 10px -4px rgba(15, 30, 29, 0.06);
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+
+    // Surfaces (tinted deep pine-charcoal, never pure #000000)
+    --color-bg-canvas: #0a1312;
+    --color-bg-surface: #111e1c;
+    --color-bg-subtle: #182926;
+    --color-bg-hover: #1f3430;
+    --color-bg-elevated: #1b2f2c;
+    // Muted cool sage plate softens dark-mode glare while keeping >= 5:1 stroke contrast for clinical SVGs
+    --color-media-tray: #c4d3d0;
+    --color-media-tray-border: rgba(255, 255, 255, 0.1);
+    --color-header-blur: rgba(17, 30, 28, 0.88);
+    --color-backdrop: rgba(4, 10, 9, 0.68);
+
+    // Typography
+    --color-text-primary: #ecf3f1;
+    --color-text-secondary: #b5c7c3;
+    --color-text-muted: #8fa5a0;
+
+    // Brand
+    --color-brand-primary: #2fa89b;
+    --color-brand-hover: #43beb0;
+    --color-brand-active: #57cbbe;
+    --color-brand-ink: #071614;
+    --color-brand-link: #4fd1c2;
+    --color-brand-soft: #143531;
+    --color-brand-soft-text: #7ce0d3;
+    --color-logo-tile: #143f3a;
+    --color-logo-tile-border: #2fa89b;
+    --color-logo-tile-ink: #ecf3f1;
+    --color-logo-tile-accent: #5ee2d2;
+
+    // Borders & Focus
+    --color-border-subtle: #223633;
+    --color-border-strong: #5e7a75;
+    --color-focus-ring: #4fd1c2;
+
+    // Semantic
+    --color-success: #34b37e;
+    --color-success-ink: #071614;
+    --color-success-soft: #123325;
+    --color-success-text: #7ee2b8;
+    --color-warning-soft: #382a0e;
+    --color-warning-text: #fcd34d;
+    --color-danger: #b42318;
+    --color-danger-hover: #d92d20;
+    --color-danger-ink: #ffffff;
+    --color-danger-text: #fda29b;
+    --color-danger-soft: #3a1716;
+    --color-danger-soft-text: #fda29b;
+    --color-info-soft: #152847;
+    --color-info-text: #93c5fd;
+
+    // Browser chrome
+    --color-scrollbar-track: #0e1a18;
+    --color-scrollbar-thumb: #2b4440;
+    --color-scrollbar-thumb-hover: #3d5d58;
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238fa5a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    // Shadows
+    --shadow-none: none;
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 6px 18px -4px rgba(0, 0, 0, 0.44);
+    --shadow-md: 0 18px 40px -6px rgba(0, 0, 0, 0.56);
+}
+
+:root {
+    // Font families
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    // Type scale
+    --text-display: clamp(1.625rem, 1.4rem + 0.9vw, 2.05rem);
+    --text-h1: clamp(1.375rem, 1.25rem + 0.45vw, 1.625rem);
+    --text-h2: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    --text-h3: 1.025rem;
+    --text-body: 1rem;
+    --text-body-sm: 0.875rem;
+    --text-caption: 0.75rem;
+    --text-code: 0.8125rem;
+
+    // Spacing (4px base grid)
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    // Radii (nested radius math: outer 14px -> inner 10px/8px)
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-full: 9999px;
+
+    // Layout
+    --header-height: 64px;
+    --container-main: 1280px;
+    --container-portal: 1440px;
+    --container-shell-max: 1920px;
+    --sidebar-catalog: 272px;
+    --sidebar-admin: 256px;
+
+    // Motion
+    --duration-fast: 120ms;
+    --duration-base: 180ms;
+    --duration-slow: 240ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    // Z-index layers
+    --z-sticky: 20;
+    --z-header: 30;
+    --z-drawer: 40;
+    --z-modal: 50;
+    --z-toast: 60;
+}

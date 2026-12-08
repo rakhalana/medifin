@@ -1,0 +1,187 @@
+@use '../abstracts/breakpoints' as bp;
+@use '../abstracts/mixins' as *;
+
+.checkout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.checkout-card {
+    @include surface-card;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    &__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+        padding-bottom: var(--space-3);
+        border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    &__items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        font-size: var(--text-body-sm);
+    }
+
+    &__item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding-block: var(--space-2);
+        border-bottom: 1px solid var(--color-border-subtle);
+        @include tabular-nums;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+}
+
+.cod-feedback {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-soft-text);
+    font-size: var(--text-caption);
+    font-weight: 600;
+}
+
+.pay-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+
+    @include bp.respond-to('sm') {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.pay-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-surface);
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+
+    &:hover:not(.is-disabled) {
+        border-color: var(--color-brand-primary);
+    }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--text-body-sm);
+        font-weight: 600;
+        color: var(--color-text-primary);
+    }
+
+    &__desc {
+        font-size: var(--text-caption);
+        color: var(--color-text-muted);
+        padding-left: 26px;
+        line-height: 1.45;
+    }
+
+    input[type='radio'] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--color-brand-primary);
+        flex-shrink: 0;
+    }
+
+    &.is-selected {
+        border-color: var(--color-brand-primary);
+        background-color: var(--color-brand-soft);
+        box-shadow: 0 0 0 1px var(--color-brand-primary);
+    }
+
+    &.is-disabled {
+        opacity: 0.62;
+        cursor: not-allowed;
+        background-color: var(--color-bg-subtle);
+        border-color: var(--color-border-subtle);
+    }
+}
+
+.prepaid-fields {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-subtle);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+
+    @include bp.respond-to('sm') {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.sim-panel {
+    grid-column: 1 / -1;
+    padding-top: var(--space-3);
+    margin-top: var(--space-1);
+    border-top: 1px dashed var(--color-border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    &__title {
+        font-size: var(--text-caption);
+        font-weight: 600;
+        color: var(--color-text-muted);
+    }
+}
+
+.success-banner {
+    @include surface-card;
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+
+    &__icon {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-full);
+        background-color: var(--color-success-soft);
+        color: var(--color-success-text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-3);
+        padding-top: var(--space-2);
+    }
+}

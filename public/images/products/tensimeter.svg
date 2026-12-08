@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <rect x="64" y="54" width="124" height="140" rx="16" fill="#FFFFFF" stroke="#0F5C54" stroke-width="4"/>
+  <rect x="82" y="74" width="88" height="58" rx="8" fill="#E6F1EF" stroke="#526764" stroke-width="2"/>
+  <text x="126" y="101" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#0F5C54">120/80</text>
+  <text x="126" y="121" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#3F5451">mmHg · 72 BPM</text>
+  <circle cx="126" cy="162" r="16" fill="#0F5C54"/>
+  <path d="M126 154v8m-5-3a7 7 0 1 0 10 0" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M188 124h26c10 0 18 8 18 18v12" stroke="#3F5451" stroke-width="4" stroke-linecap="round"/>
+  <rect x="206" y="72" width="54" height="84" rx="10" fill="#0F5C54" fill-opacity="0.16" stroke="#0F5C54" stroke-width="3.5"/>
+  <line x1="216" y1="92" x2="250" y2="92" stroke="#0F5C54" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="216" y1="106" x2="244" y2="106" stroke="#526764" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
